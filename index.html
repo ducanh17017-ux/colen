@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi em... ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink: #fce4ec;
+            --env-light: #ffc1e3;
+            --env-dark: #f48fb1;
+            --env-flap: #f06292;
+            --text-color: #ad1457;
+            --cloud-1: #ffffff;
+            --cloud-2: #ffebf2;
+            --cloud-3: #fcdfe9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-pink);
+            background-image: radial-gradient(circle, #fce4ec 0%, #f8bbd0 100%);
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND CLOUDS (Hiệu ứng mây bồng bềnh) --- */
+        .clouds {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 280px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            bottom: -50px;
+            width: 120%;
+            height: 220px;
+            border-radius: 50% 50% 0 0;
+            filter: blur(4px);
+        }
+
+        .cloud-1 { background: var(--cloud-1); left: -10%; height: 200px; z-index: 3; opacity: 0.95; }
+        .cloud-2 { background: var(--cloud-2); left: -5%; height: 240px; z-index: 2; opacity: 0.85; }
+        .cloud-3 { background: var(--cloud-3); left: -15%; height: 280px; z-index: 1; opacity: 0.7; }
+
+        /* Trôi nổi nhẹ bồng bềnh cho mây */
+        @keyframes floatCloud {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.02); }
+        }
+
+        .cloud-1 { animation: floatCloud 6s ease-in-out infinite; }
+        .cloud-2 { animation: floatCloud 8s ease-in-out infinite 1s; }
+
+        /* --- ENVELOPE WRAPPER --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            transform: translateY(-40px);
+        }
+
+        #envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: var(--env-dark);
+            margin: 0 auto;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.15);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #envelope:hover {
+            transform: scale(1.03);
+        }
+
+        /* Nắp thư (Flap) */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid var(--env-flap);
+            transform-origin: top;
+            transition: transform 0.4s ease-in-out, z-index 0.3s;
+            z-index: 5;
+        }
+
+        /* Thân thư (Pocket) */
+        .pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-left: 150px solid var(--env-light);
+            border-right: 150px solid var(--env-light);
+            border-bottom: 100px solid var(--env-dark);
+            border-top: 100px solid transparent;
+            border-radius: 0 0 12px 12px;
+            z-index: 4;
+        }
+
+        /* Nhãn dán trái tim ở giữa phong bì */
+        .pocket::after {
+            content: "❤️";
+            position: absolute;
+            top: 55px;
+            left: -14px;
+            width: 28px;
+            height: 28px;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.15));
+            transition: transform 0.3s ease, opacity 0.3s;
+        }
+
+        .open .pocket::after {
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        /* --- THREE LETTERS (3 Lá Thư) --- */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), z-index 0.3s, opacity 0.5s;
+            z-index: 2;
+            border: 1px solid rgba(255, 193, 227, 0.3);
+        }
+
+        /* Khung viền thanh lịch cho lá thư */
+        .letter-border {
+            position: absolute;
+            top: 10px;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            border: 1px dashed rgba(240, 98, 146, 0.3);
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--text-color);
+            font-size: 26px;
+            margin-bottom: 12px;
+            z-index: 1;
+        }
+
+        .letter p {
+            font-size: 14px;
+            color: #5d4037;
+            line-height: 1.6;
+            font-weight: 500;
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* Chữ số đếm nhỏ góc lá thư */
+        .letter-count {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 11px;
+            color: var(--env-dark);
+            font-weight: 600;
+        }
+
+        /* --- ĐIỀU KHIỂN & HIỆU ỨNG TRẠNG THÁI --- */
+        
+        /* Mở nắp */
+        .open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Đẩy lá thư lên */
+        .open .letter {
+            transform: translateY(-110px);
+            z-index: 3;
+        }
+
+        /* Lá thư bay đi khi click */
+        .letter.fly-away {
+            transform: translateY(-450px) rotate(-15deg) scale(0.6);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Gợi ý nhỏ phía trên phong bì */
+        .hint {
+            position: absolute;
+            top: -45px;
+            width: 100%;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-color);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        .open .hint {
+            opacity: 0.8;
+            transform: translateY(0);
+        }
+
+        /* Nút bấm Đóng */
+        .btn-close {
+            margin-top: 45px;
+            padding: 12px 38px;
+            background: var(--env-flap);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(240, 98, 146, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+        }
+
+        .open + .btn-close {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .btn-close:hover {
+            background: var(--text-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(173, 20, 87, 0.5);
+        }
+
+        .btn-close:active {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clouds">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+
+    <div class="container">
+        <div id="envelope">
+            <div class="hint">Chạm vào lá thư để xem trang kế tiếp ✨</div>
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            
+            <div class="letter" id="letter3">
+                <div class="letter-border"></div>
+                <h2>Hẹn hò với anh nhé?</h2>
+                <p>Cảm ơn vì đã xuất hiện và làm cho thế giới của anh đáng yêu hơn rất nhiều. Đồng ý làm người thương của anh nha? ❤️</p>
+                <div class="letter-count">3 / 3</div>
+            </div>
+
+            <div class="letter" id="letter2">
+                <div class="letter-border"></div>
+                <h2>Những điều nhỏ bé...</h2>
+                <p>Anh thích cách em cười, cách em kể chuyện. Mỗi ngày trôi qua, anh nhận ra mình lại thương em thêm một chút mất rồi.</p>
+                <div class="letter-count">2 / 3</div>
+            </div>
+
+            <div class="letter" id="letter1">
+                <div class="letter-border"></div>
+                <h2>Gửi em bé đáng yêu...</h2>
+                <p>Hôm nay anh viết lá thư này để bật mí cho em một bí mật nho nhỏ mà anh đã giữ kín suốt thời gian qua...</p>
+                <div class="letter-count">1 / 3</div>
+            </div>
+        </div>
+        
+        <button class="btn-close" onclick="closeEnvelope()">Gấp thư lại</button>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const letters = [
+            document.getElementById('letter1'),
+            document.getElementById('letter2'),
+            document.getElementById('letter3')
+        ];
+        let currentLetterIdx = 0;
+        let isOpen = false;
+
+        // Xử lý sự kiện khi click vào phong bì / lá thư
+        envelope.addEventListener('click', (e) => {
+            // Ngăn chặn sự kiện click lan ra ngoài gây lỗi
+            e.stopPropagation();
+
+            if (!isOpen) {
+                // Lần click đầu tiên: Mở phong bì và đẩy lá thư lên
+                envelope.classList.add('open');
+                envelope.classList.remove('close');
+                isOpen = true;
+            } else {
+                // Khi phong bì đang mở: Click vào lá thư hiện tại để phóng bay đi
+                if (currentLetterIdx < letters.length - 1) {
+                    letters[currentLetterIdx].classList.add('fly-away');
+                    currentLetterIdx++;
+                }
+            }
+        });
+
+        // Hàm đóng thư và đặt lại trạng thái ban đầu
+        function closeEnvelope() {
+            envelope.classList.remove('open');
+            envelope.classList.add('close');
+            isOpen = false;
+            currentLetterIdx = 0;
+            
+            // Đưa tất cả các lá thư đã bay trở lại phong bì sau khi hoàn tất hiệu ứng đóng
+            setTimeout(() => {
+                letters.forEach(letter => {
+                    letter.classList.remove('fly-away');
+                });
+            }, 400); 
+        }
+    </script>
+</body>
+</html>
